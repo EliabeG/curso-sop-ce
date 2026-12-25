@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#101e29">
+<title>Orla Térmica · Plantão SOP-CE · Engenharia Mecânica</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="city" aria-label="Cidade 3D de Costa Clara"></canvas>
+<canvas id="glass" hidden aria-hidden="true"></canvas>
+<div class="vinheta"></div>
+<div id="boot">
+ <svg viewBox="0 0 1440 800" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <defs>
+   <linearGradient id="ceu37" x2="0" y2="1">
+    <stop stop-color="#112140"/><stop offset=".31" stop-color="#aa5370"/><stop offset=".6" stop-color="#ff9961"/><stop offset=".74" stop-color="#ffdfa0"/><stop offset="1" stop-color="#72d3ba"/>
+   </linearGradient>
+   <linearGradient id="mar37" x2="0" y2="1">
+    <stop stop-color="#338a9f"/><stop offset=".16" stop-color="#21516e"/><stop offset="1" stop-color="#0a1426"/>
+   </linearGradient>
+   <linearGradient id="lado37"><stop stop-color="#06172b"/><stop offset=".45" stop-color="#091331" stop-opacity=".48"/><stop offset=".8" stop-color="#151836" stop-opacity=".04"/></linearGradient>
+   <pattern id="luzes37" width="22" height="32" patternUnits="userSpaceOnUse"><path fill="#ffdc9c" d="M3 1h6v3H3zM14 24h5v3h-5z"/><path fill="#70d7db" d="M4 13h15v3H4z"/></pattern>
+   <path id="predios37" d="M-10 550V310h170v90h75v-99h112v54h40V210h70v180h135v74h50V334h65v148h55v-45h24v41h53v-56h65v89h88v-27h98v-79h36V256h50v102h37v111h17V177h51v165h36v-68h60v130h45V224h55v326z"/>
+   <g id="folha37"><path d="M0 0Q40 -79 125 -21L91 -29l-21 5 6 -9 -14 12 3 -10 -16 14 1 -10 -16 14 -1 -6z"/></g>
+   <g id="arvore37" fill="#0d1830">
+    <path d="M-18 330Q22 115 -2 0H4Q33 120 3 330z"/>
+    <use href="#folha37"/><use href="#folha37" transform="rotate(38)"/><use href="#folha37" transform="rotate(86) scale(.79)"/><use href="#folha37" transform="rotate(-44) scale(.7)"/>
+    <g transform="scale(-1 1)"><use href="#folha37"/><use href="#folha37" transform="rotate(48)"/><use href="#folha37" transform="rotate(88) scale(.84)"/><use href="#folha37" transform="rotate(-55) scale(.72)"/></g>
+   </g>
+  </defs>
+  <path fill="url(#ceu37)" d="M0 0h1440v800H0z"/>
+  <circle fill="#ffbe65" cx="1040" cy="416" r="181" opacity=".26"/>
+  <circle fill="#ffe89b" cx="1040" cy="416" r="142"/>
+  <path fill="#ffb87f" d="M860 372l260 -7 203 9zM866 434l176 2 120 4 -321 2zM741 290l216 5 -84 1zM814 460l301 -7 189 6z"/>
+  <path stroke="#813749" stroke-width="3" d="M902 240q16 2 21 9 4 -11 24 -18m29 -39q9 2 14 8 4 -8 14 -9m39 106q11 -3 17 4 2 -8 18 -15"/>
+  <use href="#predios37" fill="#352844" transform="translate(-189 103) scale(1.2 .8)" opacity=".55"/>
+  <use href="#predios37" fill="#272340"/>
+  <use href="#predios37" fill="url(#luzes37)" opacity=".67"/>
+  <path fill="url(#mar37)" d="M0 545h1440v255H0z"/>
+  <path fill="#ffc075" d="M850 551h300l-172 8 111 7 -31 5 89 5 -250 10 175 4 -70 7 112 2 -228 10 92 -9 -107 -6 141 -18 -82 -6 23 -10zM950 640l106 -20 -127 4 55 -13 106 3zM1033 648l-135 19 58 -15 -13 -7z"/>
+  <path stroke="#e2fafa" opacity=".4" d="M208 563h604m323 6h109M711 591h180m236 30h201m-559 6h94m-230 87h312m105 -23h85"/>
+  <path fill="#0d1830" d="M0 500l553 50 325 142 562 -61v169H0z"/>
+  <use href="#arvore37" transform="translate(1335 241) scale(1.54) rotate(8)"/>
+  <use href="#arvore37" transform="translate(1210 415) scale(.88) rotate(-15)"/>
+  <path fill="url(#lado37)" d="M0 0h1440v800H0z"/>
+ </svg>
+ <div id="preparar37">
+  <small>COSTA CLARA　/　SOP-CE</small>
+  <b>ORLA <i>TÉRMICA</i></b>
+  <p>Na <strong>Ronda 4</strong>, escolha o primeiro chamado e decida como chegar a cada vistoria.</p>
+  <div aria-hidden="true"></div>
+  <span role="status">Preparando a cidade…</span>
+ </div>
+</div>
+<section id="home" class="inicio30" hidden aria-label="Menu principal">
+ <div class="frente30" id="r30Frente">
+  <header class="cab30">
+   <button id="goMapa25" aria-label="Mapa 3D de Costa Clara"><svg viewBox="0 0 64 35" aria-hidden="true"><path d="M2 31 20 4h10L12 31zm16 0L36 4h10L28 31zm16 0L52 4h10L44 31z"/></svg><b>COSTA CLARA</b><i></i> Mapa 3D</button>
+   <button id="p57Abrir" title="Passeio 3D" aria-label="Passeio 3D pela cidade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20M4 20V9l6-5 6 5v11M16 11h5v9M8 20v-6h4v6M8 10h4"/></svg><b>Passeio 3D</b></button>
+   <button id="m49Inicio" aria-label="Buscar missão por assunto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg><span>Buscar missão</span></button>
+   <button id="goSop"><span data-icon="tool"></span>Plantão SOP-CE</button>
+   <button id="customize" title="Garagem" aria-label="Garagem"><span data-icon="car"></span><b>Garagem</b></button>
+   <button id="quiet" title="Entrar na cidade sem som" aria-label="Entrar na cidade sem som"><span data-icon="mute"></span><b>Jogar sem som</b></button>
+  </header>
+  <div class="centro30">
+   <div class="marca30" aria-label="Orla Térmica">ORLA <em>TÉRMICA</em></div>
+   <div class="painel30">
+    <div class="linha30"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M2 10v4m4-9v14m5-17v20m5-15v10m4-13v16m4-11v6"/></svg><b>RÁDIO 197</b><i></i><span id="r30Indice"></span></div>
+    <div class="alvo30" aria-live="polite" aria-atomic="true">
+     <h1 id="r30Nome"></h1><div id="r30Assunto"></div>
+     <p id="r30Caso"></p>
+    </div>
+    <div class="atalho30">
+     <button id="r30Aceitar"><span></span><kbd>Espaço</kbd><i data-icon="right"></i></button>
+     <button id="r30Ant" title="Chamado anterior" aria-label="Chamado anterior" data-icon="left"></button>
+     <button id="r30Prox" title="Outro chamado" aria-label="Outro chamado" data-icon="right"></button>
+    </div>
+   </div>
+   <div id="opcoes37"><button id="enter"><span>Entrar na cidade</span><i data-icon="right"></i></button><button id="r37Capa"><span data-icon="flag"></span><span id="r37Convite">Ronda 4</span></button></div>
+  </div>
+  <footer class="modos30">
+   <button id="goSol"><span data-icon="flag"></span><span><small>30 DESAFIOS</small><strong>Rali do Sol</strong></span></button>
+   <button id="goAratu"><svg viewBox="0 0 32 28"><path d="M5 6h22m-12 0v4M2 8l2 6 7 1a6 6 0 0 0 5 5h11q4 0 1-4l-4-4q-2-2-5-2h-6l-3 2-8-1m17-1v6h9M16 20v3m8-3v3M12 23h15l3-2"/></svg><span><small>HELICÓPTERO</small><strong>Altitude</strong></span></button>
+   <button id="goHidro28"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 12 13-7 13 7-13-2zM13 14l-3 9m9-9 3 9M2 27q3-4 7-1t7 0 7 0 7-1"/></svg><span><small>PRANCHA A JATO</small><strong>Hidrovoo</strong></span></button>
+   <button id="goLuz"><span data-icon="bolt"></span><span><small id="mlHomeInfo">NOVA CAMPANHA</small><strong>Maré de Luz</strong></span></button>
+   <button id="r30Mais" aria-expanded="false" aria-controls="r30Outros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h7v7H2zM15 2h7v7h-7zM2 15h7v7H2zM15 15h7v7h-7z"/></svg><span><small>COSTA CLARA</small><strong>Mais modos</strong></span></button>
+  </footer>
+ </div>
+</section>
+<dialog id="r30Outros" hidden aria-label="Explorar Costa Clara">
+ <div id="m49Fundo" aria-hidden="true"></div>
+ <div id="m49Topo">
+  <div class="m49Logo"><svg viewBox="0 0 64 35" aria-hidden="true"><path d="M2 31 20 4h10L12 31zm16 0L36 4h10L28 31zm16 0L52 4h10L44 31z"/></svg> COSTA CLARA</div>
+  <div id="m49Abas">
+   <button id="m49Modos" aria-pressed="true">Aventuras</button>
+   <button id="m49Missoes" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg><span>Missões</span></button>
+  </div>
+  <span id="homeStatus"></span>
+  <button id="r30Voltar" aria-label="Fechar e voltar" data-icon="close"></button>
+ </div>
+ <div id="m49Cinema">
+  <article id="m49Premissa">
+   <div id="m49Resumo" aria-live="polite" aria-atomic="true">
+    <div class="m49Tag"><i></i><span id="m49Chave"></span></div>
+    <h2 id="m49Titulo"></h2><p id="m49Sinopse"></p>
+   </div>
+   <div id="m49Acoes">
+    <button id="m49Jogar" class="m49Sol"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 3 12 7-12 7Z" fill="currentColor"/></svg><span></span></button>
+    <button id="m49Estudar" class="m49Contorno"><span data-icon="map"></span><span></span></button>
+   </div>
+  </article>
+  <div id="m49Faixa">
+   <div class="m49Banda">
+    <b>Escolha uma aventura</b><span id="m49Indice"></span><i></i>
+    <button id="m49Antes" data-icon="left" aria-label="Prévia anterior"></button>
+    <button id="m49Depois" data-icon="right" aria-label="Próxima prévia"></button>
+   </div>
+   <nav id="m49Cartazes" aria-label="Iniciar aventuras">
+    <button id="goArraia48"><span data-icon="flag"></span>Arraia 48 <i>NOVO</i></button>
+    <button id="goRua51">Traço de Rua</button>
+    <button id="goAsa52">Asa Livre</button>
+    <button id="goSkate53">Skate de Rua</button>
+    <button id="goTorra54">Torra de Ouro</button>
+    <button id="goTurbo55">Garagem Turbo</button>
+    <button id="goPolar50">Terraço Polar</button>
+    <button id="goRota46"><span data-icon="snow"></span>Rota Fria</button>
+    <button id="goCosta44"><span data-icon="map"></span>Costa Viva</button>
+    <button id="goDrone43"><span data-icon="ir"></span>Drone Gavião</button>
+    <button id="goForro41"><span data-icon="sound"></span>Forró da Orla</button>
+    <button id="goNeve39"><span data-icon="snow"></span>Ponto de Neve</button>
+    <button id="goJato38"><span data-icon="tool"></span>Jato de Cobre</button>
+    <button id="goAereo36"><span data-icon="cable36"></span>Céu de Sal</button>
+    <button id="goElevatoria35"><span data-icon="gauge"></span>Nível Crítico <i>A PÉ</i></button>
+    <button id="goBrigada33"><span data-icon="thermo"></span>Brigada 03 <i>REVANCHE</i></button>
+    <button id="go142"><span data-icon="gauge"></span>Arrancada 142 <i id="badges142">NOVA</i></button>
+    <button id="goRace"><span data-icon="flag"></span>Duelo da Orla</button>
+    <button id="goTrace"><span data-icon="ir"></span>Rastro de calor</button>
+    <button id="goPower"><span data-icon="power"></span>Operação Blecaute</button>
+    <button id="goAir"><span data-icon="balloon"></span>Voo sobre a baía</button>
+    <button id="goCold"><span data-icon="snow"></span>Festival das Luzes</button>
+   </nav>
+  </div>
+ </div>
+ <div id="m49Busca" hidden>
+  <div id="m49Coluna">
+   <div id="m49Consulta">
+    <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg><input id="m49Nome" aria-label="Buscar missão por assunto, código ou posto" placeholder="Assunto, código ou posto" maxlength="90" enterkeyhint="search" autocomplete="off" spellcheck="false"></label>
+    <button id="m49Limpar" aria-label="Limpar busca e filtros" title="Limpar busca e filtros" data-icon="close" hidden></button>
+   </div>
+   <div id="m49Filtros">
+    <select id="m49Tema" aria-label="Tema"><option value="">Todos os temas</option></select>
+    <select id="m49Tipo" aria-label="Origem ou situação">
+     <option value="">Todas</option><option value="av">Estilo Avalia</option><option value="cr">Provas anteriores</option>
+     <option value="q">Fundamentos</option><option value="erro">Rever erros</option><option value="nova">Não vistas</option>
+     <option value="com">Com acerto</option><option value="critica">Estudos críticos</option><option value="aberta">Laudos</option>
+    </select>
+   </div>
+   <button id="m49Afinidade" hidden></button>
+   <div id="m49Quantia"><span role="status" id="m49Contagem"></span><button id="m49Sortear">Sortear missão</button></div>
+   <div id="m49Lista" aria-label="Resultados"></div>
+  </div>
+  <div id="m49Destino">
+   <div id="m49Visao">
+    <div id="m49Alvo"><span data-icon="map"></span></div>
+    <div id="m49Ponto"></div>
+    <button id="m49Zoom" title="Alternar distância da câmera" aria-label="Aproximar câmera" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg></button>
+   </div>
+   <div id="m49Ficha" aria-live="polite">
+    <div class="m49Tag" id="m49Origem"></div>
+    <h2 id="m49Ordem"></h2><p id="m49Enredo"></p>
+    <div id="m49Par"><div id="m49Situacao"></div><button id="m49Relacionado" hidden></button><button id="m49Asa" hidden>Sobrevoar o posto　↗</button></div>
+    <div id="m49Saida">
+     <button id="m49Ir" class="m49Sol"></button>
+     <button id="m49Ler" class="m49Contorno">Só a questão</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</dialog>
+<section id="central30" hidden aria-label="Rádio 197">
+ <div id="r30Filme">
+  <div class="linha30"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M2 10v4m4-9v14m5-17v20m5-15v10m4-13v16m4-11v6"/></svg><b>RÁDIO 197</b><i></i><span id="r30De"></span></div>
+  <h2 id="r30Titulo"></h2><small id="r30Item"></small>
+  <p id="r30Dialogo"></p><div id="r30Progresso"></div>
+  <div id="r30Partida"><button id="r30Ir"></button><button id="r30Taxi" hidden>Táxi 197</button><button id="r30Drone" hidden>Drone</button><button id="r30Asa" hidden>Asa Livre</button></div>
+  <div class="acoes30"><button id="r30Pular"></button><button id="r30Ouvir"></button></div>
+ </div>
+ <button id="r30Fim" aria-label="Voltar à rua" data-icon="close"></button>
+ <span id="r30NomeNina">NINA <small>ENGENHEIRA DE CAMPO</small></span>
+</section>
+<section id="ml" aria-label="Campanha Maré de Luz" hidden>
+ <div id="mlTopo">
+  <div class="mlMarca"><span data-icon="bolt"></span><span>PLANTÃO SOP-CE <i>/</i> E1</span></div>
+  <nav><button id="mlSom" title="Som · V" aria-label="Alternar som"></button><button id="mlSair" title="Fechar · Esc" aria-label="Voltar à cidade" data-icon="close"></button></nav>
+ </div>
+ <div id="mlArea" aria-label="Rota dos dez postos"><svg id="mlLinhas" aria-hidden="true"></svg></div>
+ <div id="mlLado"><div id="mlFicha"></div></div>
+ <div id="mlBase"><button id="mlPlantao">Plantão <kbd>K</kbd></button><button id="mlCidade">Voltar à cidade</button></div>
+ <div id="mlShow" hidden>
+  <div id="mlLegenda"><div>ORLA TÉRMICA &nbsp; / &nbsp; MARÉ DE LUZ</div><b id="mlObra"></b><span>10 postos acesos · Arraia Boreal liberada</span></div>
+  <div id="mlBarra"><button id="mlVoltar" aria-label="Cena anterior" data-icon="left"></button><button id="mlTocar">Pausar</button><button id="mlFrente" data-icon="right" aria-label="Cena seguinte"></button><button id="mlPremio">Pilotar Boreal</button></div>
+  <div id="mlTempo"><i></i></div>
+ </div>
+</section>
+<section id="shop" hidden>
+ <div class="showroom"><div class="tag">Garagem  /  Costa Clara</div><h2 id="carName">Ícaro GT</h2><button id="bodySwap" hidden class="secondary"></button><button id="rsCarro" hidden class="secondary"></button>
+ <div id="finish"></div><div id="paints"></div><p id="requires"></p>
+ <div class="row"><button class="secondary" id="wheels"></button><button class="secondary" id="wing"></button></div>
+ <button class="secondary" id="underbody" hidden></button>
+ <button class="secondary" id="pulso142" hidden></button>
+ <button class="primary" id="exitShop">Concluir <span data-icon="right"></span></button></div>
+</section>
+<div id="nitroFX"></div>
+<section id="ar48" hidden tabindex="-1" aria-label="Arraia 48 · Prova de exergia"></section>
+<section id="rf46" tabindex="-1" hidden aria-label="Rota Fria"></section>
+<div id="hud" hidden>
+ <button id="sk53Pe" hidden>Skate ↗</button>
+ <div class="top">
+  <div class="brand"><svg viewBox="0 0 45 27" aria-hidden="true"><path d="M0 24 14 3h8L8 24zm12 0L26 3h7L20 24zm12 0L38 3h7L31 24z"/></svg>ORLA <i>TÉRMICA</i></div>
+  <button id="task" title="Abrir mapa e missões (M)">
+   <span id="gps51"></span>
+   <span id="taskIcon"></span>
+   <span class="meta"><span id="label"></span><b id="title"></b><small id="goal"></small></span>
+  </button>
+ </div>
+ <button id="v27Mais" aria-expanded="false" aria-controls="activities" title="Atividades e garagem" aria-label="Atividades e garagem"><svg viewBox="0 0 24 24"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></svg></button>
+ <button id="v27HUD" hidden><span data-icon="thermo"></span><span><small id="v27Nome"></small><b id="v27Dado"></b><em><i id="v27Bar"></i></em></span><kbd>1</kbd></button>
+ <div id="activities"><button id="v27Ficha" aria-label="Volta térmica" title="Volta térmica · 1" data-icon="thermo"></button><button id="competition" title="Duelo da Orla e Contra o relógio (X)"><span data-icon="flag"></span> Corridas <kbd>X</kbd></button><button id="cold" title="Festival das Luzes (J)" aria-label="Festival das Luzes" data-icon="snow"></button><button id="powerCall" aria-label="Operação Blecaute" title="Operação Blecaute (N)" data-icon="power"></button><button id="trace" data-icon="ir" aria-label="Rastro de calor" title="Rastro de calor (I)"></button><button id="flyAir" aria-label="Voo sobre a baía" title="Voo sobre a baía (Z)" data-icon="balloon"></button><button id="garage" aria-label="Garagem" title="Garagem (G)" data-icon="car"></button><button id="postais" aria-label="Postais de Costa Clara" title="Fotografar a cidade (O)" data-icon="camera"></button></div>
+ <button id="guiarFoto" hidden></button>
+ <button id="feConvite" hidden aria-label="Visitar a Feira do Sol"></button>
+ <section id="race" hidden>
+   <div class="tag" id="raceType">Contra o relógio</div><h2 id="circuit"></h2><b id="clock"></b>
+   <div id="pace"></div><div id="duelStats" hidden><b id="orderGT"></b><span id="liveGT"></span><i id="heatGT"></i></div><button id="raceMenu" data-icon="pause" aria-label="Pausar prova"></button>
+ </section>
+ <button id="loadHUD" hidden title="Pausar e consultar os dados da carga">
+   <span class="tag" id="loadLabel"></span>
+   <span id="loadStats"><strong id="loadValue"></strong><b id="loadTrend"></b><span id="cell"></span></span>
+   <span id="loadScale"><i id="loadMark"></i></span>
+   <span id="loadHint"></span>
+ </button>
+ <button id="thermostat" hidden><span data-icon="snow"></span><span id="toggleText">Refrigerar</span> <kbd>B</kbd></button>
+ <button id="powerHUD" hidden aria-label="Pausar o resgate">
+  <span class="tag" id="powerN"></span><b id="powerTitle"></b><span id="powerClock"></span>
+  <span class="pwrRow">Bateria <b id="batteryTxt"></b></span><span class="powerTrack"><i id="batteryBar"></i><i id="goalMark"></i></span><span id="goalText"></span>
+  <span class="pwrRow">Conversor <b id="brakeTxt"></b></span>
+ </button>
+ <div id="radioLine" hidden><b>LIA &nbsp; / &nbsp; CENTRAL</b><span id="voice"></span></div>
+ <button id="invitation" hidden><b data-icon="power"></b><span><small>CHAMADO DA CENTRAL</small>Operação Blecaute</span><kbd>N</kbd></button>
+ <button id="pierInvite" hidden>Parque das Marés · Investigar <kbd>I</kbd></button>
+ <button id="meetAir" hidden>Falar com Lia <kbd>E</kbd></button>
+ <div id="air" hidden>
+  <section id="airTalk" hidden>
+   <div class="airName">LIA &nbsp; / &nbsp; PILOTO DO CLUBE</div>
+   <h2>Voo sobre a baía</h2>
+   <p id="airText"></p>
+   <div id="airTrips"></div>
+   <div id="airRoute"></div>
+   <div class="airOpts"><button id="airHelp"></button><button id="airSkin" hidden></button><button id="airVoice"></button></div>
+   <div class="row"><button id="airOut" class="secondary">Voltar</button><button id="airWhy" class="secondary">Como voar</button><button id="airStart" class="primary">Embarcar <kbd>E</kbd></button></div>
+  </section>
+  <section id="airLive" hidden>
+   <button id="airPanel" title="Computador de bordo (T)">
+    <small id="airNum"></small><b id="airObjective"></b><span id="airDetail"></span>
+    <div id="airLegs"></div>
+    <div class="airValues"><strong id="airTemp"></strong><em id="airMass"></em></div>
+    <span id="airOp"></span>
+   </button>
+   <div id="airMeter"><div id="airBand"></div><div id="airScale"></div><div id="airNeedle"><b id="airHeight"></b><span id="airSpeed"></span></div></div>
+   <div id="airSignal" hidden></div>
+   <div id="airHeading"><b id="airCue"></b><small id="airRange"></small></div>
+   <div id="airConsole"><button id="airHeat" data-ar="KeyW">Aquecer <kbd>W</kbd></button><button id="airCool" data-ar="KeyS">Resfriar <kbd>S</kbd></button><button id="airAid" hidden>Pouso guiado <kbd>E</kbd></button></div>
+  </section>
+ </div>
+ <div id="field" hidden>
+  <button id="fieldInfo"><span class="tag" id="fieldN"></span><strong id="fieldTitle"></strong><small id="fieldText"></small></button>
+  <div id="guidance" hidden><span data-icon="up"></span><b></b></div>
+  <div id="spectro" hidden>
+   <div id="irStatus"></div>
+   <div id="irScale"><b>90 °C</b><i></i><b>30 °C</b></div>
+   <div id="irTargets"></div>
+   <div id="irHint"></div>
+   <button id="irBack">Guardar <kbd>C</kbd></button>
+  </div>
+  <button id="fieldAction" hidden></button>
+  <button id="fieldReset" hidden>Orientar <kbd>R</kbd></button>
+  <button id="takeShot" hidden aria-label="Fotografar a cidade com o drone" title="Fotografar (C)"><span data-icon="camera"></span><kbd>C</kbd></button>
+  <div id="teleDrone" hidden><button data-key="KeyQ">↓ Descer</button><button data-key="ShiftLeft">↑ Subir</button></div>
+ </div>
+ <div id="drivePrompt" hidden></div>
+ <div id="routeHint" hidden></div>
+ <div id="runner" hidden></div>
+ <div id="counter" hidden></div>
+ <div id="split"></div>
+ <nav class="tools">
+   <button id="sound" title="Som (V)" aria-label="Som"></button>
+   <button id="light" title="Alternar entardecer e noite (L)" aria-label="Iluminação"></button>
+   <button id="weather" title="Clima (P)" aria-label="Clima"></button>
+   <button id="walk" title="Sair do carro ou voltar (F)" aria-label="Alternar carro e caminhada"></button>
+   <button id="view" title="Trocar câmera (C)" aria-label="Trocar câmera"></button>
+   <button id="pause" title="Pausar (Esc)" aria-label="Pausar" data-icon="pause"></button>
+ </nav>
+ <div id="marker"><span id="mira51" data-icon="camera"></span><span id="markerIcon"></span><b id="distance"></b></div>
+ <div id="notice" role="status" hidden></div>
+ <aside id="passagem45" hidden>
+  <header><strong id="lei45"></strong><em id="tempo45"></em></header>
+  <div id="trilho45"><i id="atual45"></i><b id="zona45"></b><span id="agulha45"></span></div>
+  <div class="valor45"><span id="dado45"></span><b id="acao45"></b></div>
+  <button id="teste45" hidden>Resolver questão da parada</button>
+ </aside>
+ <div class="gps">
+  <button id="minimap" aria-label="Abrir mapa (M)" title="Mapa (M)"><canvas id="radar" width="460" height="460"></canvas><span class="mapkey">M</span></button>
+  <div id="road"><b id="street"></b><small id="district"></small></div>
+ </div>
+ <div id="dash">
+   <div id="power"></div><canvas id="dial" width="500" height="500"></canvas>
+   <div class="read"><span id="speed"></span><div class="gear"><b id="gear"></b> KM/H</div></div>
+   <button id="temp" title="Como o motor aquece? (T)"><span data-icon="thermo"></span><strong id="degrees"></strong><div class="level"><i id="fill"></i></div></button>
+ </div>
+ <div id="controls">
+   <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span id="movement">Dirigir</span></span>
+   <button id="leave"><kbd>F</kbd> <span id="walkhint">Sair do carro</span></button>
+   <button id="mapButton"><kbd>M</kbd> Mapa</button>
+   <button id="helpButton"><kbd>H</kbd> Ajuda</button>
+ </div>
+ <button id="interact" hidden></button>
+ <div id="balance"><div id="balanceState"></div><div id="thermal"><b id="actTemp"></b><span id="watts"></span></div></div>
+ <div id="driveTools"><button id="coolKey" aria-label="Ventilar o motor" data-key="KeyQ"><span data-icon="fan"></span><span>Ventilar <kbd>Q</kbd></span></button><button id="boostKey" aria-label="Turbo" data-key="ShiftLeft"><span data-icon="bolt"></span><span>Turbo <kbd>Shift</kbd></span></button></div>
+ <div id="powerBtn" hidden><button id="regen" data-key="KeyB" aria-label="Segure para frear e recuperar energia"><span data-icon="power"></span><b>Frear</b><kbd>B</kbd></button></div>
+ <div id="mobile">
+  <div><button data-key="KeyA" data-icon="left" aria-label="Esquerda"></button><button data-key="KeyD" data-icon="right" aria-label="Direita"></button></div>
+  <div><button data-key="KeyS" data-icon="down" aria-label="Frear e dar ré"></button><button data-key="KeyW" data-icon="up" aria-label="Acelerar"></button></div>
+ </div>
+</div>
+<section id="foto" hidden aria-label="Estúdio de fotografia">
+ <div id="panFoto" aria-label="Arraste para girar a câmera"></div>
+ <div id="linhasFoto" hidden></div>
+ <div id="guiaFoto"><small>POSTAIS DE COSTA CLARA</small><h2 id="alvoFoto"></h2><span id="dicaFoto"></span></div>
+ <nav id="acoesFoto"><button id="gradeFoto">Grade</button><button id="albumFoto">Álbum</button><button id="sairFoto" aria-label="Voltar à cidade" data-icon="close"></button></nav>
+ <div id="painelFoto">
+  <div id="linhaFoto"><button id="posarFoto">Enquadrar</button><button id="lenteFoto"></button><button id="filtroFoto"></button><button id="configFoto">Ajustes</button></div>
+  <button id="capturarFoto" aria-label="Fotografar (Espaço)" title="Fotografar (Espaço)" data-icon="camera"></button>
+ </div>
+ <div id="ajusteFoto" hidden>
+  <label>Distância<input type="range" id="disFoto" min="3" max="15" step=".1"></label>
+  <label>Campo de visão<input type="range" id="fovFoto" min="24" max="86"></label>
+  <label>Exposição<input type="range" id="evFoto" min="-1.5" max="1.5" step=".1"></label>
+  <label>Desfoque<input type="range" id="desfoqueFoto" min="0" max="14" step=".5"></label>
+  <label>Plano de foco<input type="range" id="focoFoto" min="2" max="160" step=".5"></label>
+ </div>
+</section>
+<section hidden id="alHUD" aria-label="Operação Altitude">
+ <div id="alToque"></div>
+ <div id="alBar"><b>ARATU <em>07</em></b><button id="alLuz" title="Luz (L)" aria-label="Dia ou noite"></button><button id="alCam" aria-label="Câmera (C)">Câm.</button><button id="alSom" aria-label="Som (V)"></button><button id="alPausa" aria-label="Pausa (Esc)">Ⅱ</button></div>
+ <article id="alMesa" tabindex="-1"></article>
+ <div id="alVoo" hidden>
+  <div id="alPainel"><div id="alPosto"></div><div id="alCarga"><div id="alRestante"></div><div id="alPista"><i></i></div><small id="alBateria"></small><small id="alMargem"></small><div id="alLimites" hidden><b id="alRaio"></b><b id="alKm"></b></div><button id="alForcar" hidden>Guiar</button></div></div>
+  <div id="alHorizonte"><canvas id="alRadar" width="324" height="324" aria-label="Radar de navegação"></canvas><div id="alTele"></div></div>
+  <div id="alGuia" role="status"></div>
+  <div id="alPad"><button data-key="KeyW" aria-label="Avançar">↑</button><button data-key="KeyA" aria-label="Girar à esquerda">←</button><button data-key="KeyS" aria-label="Recuar">↓</button><button data-key="KeyD" aria-label="Girar à direita">→</button></div>
+  <div id="alTeclas"><button data-key="KeyR">Subir</button><button data-key="KeyF">Descer</button><button data-key="Space">Frear</button></div>
+  <div id="alAcoes"><button id="alFrio"></button><button id="alIr" class="alAcao"></button></div>
+ </div>
+</section>
+<section id="cvHUD" hidden aria-label="Central dos Ventos">
+ <div id="cvMover" aria-hidden="true"></div>
+ <div id="cvBar"><strong><i></i> CENTRAL <span>DOS VENTOS</span></strong>
+  <button id="cvCorte" title="Alternar carcaça (C)"></button>
+  <button id="cvSom" aria-label="Alternar áudio (V)"></button>
+  <button id="cvPausa" aria-label="Pausar (Esc)">Ⅱ</button>
+ </div>
+ <div id="cvRota" hidden>
+  <button id="cvPonto"></button>
+  <div id="cvChao"><div id="cvTarefa"></div><button id="cvIr" class="cvAcao"></button></div>
+  <div id="cvTeclas"><button data-key="KeyW" aria-label="Frente">↑</button><button data-key="KeyA" aria-label="Esquerda">←</button><button data-key="KeyS" aria-label="Ré">↓</button><button data-key="KeyD" aria-label="Direita">→</button></div>
+ </div>
+ <div id="cvLente" hidden></div>
+ <article id="cvMesa" tabindex="-1"></article>
+</section>
+<section id="rsSol" hidden aria-label="Rali do Sol">
+ <div id="rsMenu">
+  <div class="rsKicker">SOP-CE &nbsp; / &nbsp; E1 &nbsp; · &nbsp; TREINO PRÉ-EDITAL</div>
+  <h1>RALI <i>DO SOL</i></h1>
+  <p id="rsInstr">Escolha a faixa certa em cada portal. A direção é assistida e o carro espera sua decisão.</p>
+  <div id="rsEtapas"></div>
+  <select id="rsAlvo" hidden aria-label="Primeiro chamado da equipe"></select>
+  <p id="rsDica"></p>
+  <div id="rsBtns"><button id="rsGo"></button><button id="rsVolta">Cidade</button></div>
+ </div>
+ <div id="rsCar"><span id="rsFaixa"></span><b>DUNA <i>RS</i></b></div>
+ <div id="rsHud" hidden>
+  <div id="rsPainel"><div id="rsTop"><b id="rsNome"></b><span id="rsMarcas"></span><button id="rsPausa" aria-label="Pausar corrida" title="Pausa · Esc">Ⅱ</button></div>
+  <div id="rsPergunta" role="status"></div></div>
+  <div id="rsInfo"><span id="rsKm"></span> km/h <b id="rsBoost"></b></div>
+  <div id="rsFaixas" hidden><button id="rsA"><b>A</b><span></span></button><button id="rsB"><b>B</b><span></span></button></div>
+ </div>
+</section>
+<section id="reta142" hidden aria-label="Prova Arrancada 142">
+ <div id="banda142">
+  <div class="marca142"><i>ARRANCADA <b>142</b></i><span id="nome142"></span></div>
+  <div class="progresso142"><div><b id="fantasma142"></b><span id="metros142"></span></div><div id="via142"><i></i><em></em></div></div>
+  <button class="close" id="pausa142" data-icon="pause" aria-label="Pausar prova"></button>
+ </div>
+ <div id="metas142"><div><span>TEMPO</span><strong id="tempo142"></strong><small id="metaTempo142"></small></div><div><span id="criterio142"></span><strong id="valor142"></strong><small id="meta142"></small></div></div>
+ <div id="leitura142"><span id="km142"></span><span id="fluido142"></span><b id="kw142"></b></div>
+ <div id="largue142"><div id="selos142"></div><b id="convite142"></b><small id="dica142"></small></div>
+ <div id="recado142" hidden></div>
+ <div id="festa142" hidden></div>
+ <div id="comando142">
+  <button id="vent142" aria-label="Manter ventilação"><span data-icon="fan"></span> Ventilar <kbd>Q</kbd></button>
+  <button id="motor142" aria-label="Aceleração automática"><span data-icon="up"></span> <span id="acel142">Acelerar</span> <kbd>W</kbd></button>
+  <button id="turbo142" aria-label="Manter turbo"><span data-icon="bolt"></span> Turbo <kbd>Shift</kbd></button>
+ </div>
+</section>
+<section id="h28" hidden aria-label="Hidrovoo de Costa Clara">
+ <nav aria-label="Controles de hidrovoo">
+  <button id="hSom" title="Som · V" aria-label="Alternar som"></button>
+  <button id="hLuz" title="Iluminação · L" aria-label="Alternar iluminação"></button>
+  <button id="hCam" title="Câmera · C" aria-label="Trocar câmera" data-icon="camera"></button>
+  <button id="hPausa" title="Pausa · Esc" aria-label="Pausar" data-icon="pause"></button>
+  <button id="hFechar" title="Voltar à rua" aria-label="Voltar à rua" data-icon="close"></button>
+ </nav>
+ <div id="hCartao" tabindex="-1"></div>
+ <div id="hLive" hidden>
+  <div id="hTrecho"><small id="hTitulo"></small><div><strong id="hPortao"></strong><span id="hDist"></span></div><div id="hAros"></div><span id="hContra" hidden></span></div>
+  <div id="hGuia"><span id="hAcao"></span><b id="hAlvo"></b></div>
+  <div id="hRelogio"><span id="hVel"></span><strong id="hAlt"></strong><div><i id="hBarra"></i><em id="hSeta"></em></div><small id="hJato"></small></div>
+  <div id="hPontos" aria-live="polite"></div>
+  <div id="hPad">
+   <div><button data-key="KeyA" aria-label="Esquerda" data-icon="left"></button><button data-key="KeyD" aria-label="Direita" data-icon="right"></button></div>
+   <div><button data-key="Space" aria-label="Reduzir velocidade">Freio</button><button data-key="ShiftLeft" aria-label="Acelerar">Turbo</button></div>
+   <div><button data-key="KeyS" aria-label="Descer" data-icon="down"></button><button data-key="KeyW" aria-label="Subir" data-icon="up"></button></div>
+  </div>
+  <div id="hTeclas"><span><kbd>A</kbd><kbd>D</kbd> Desviar</span><span><kbd>W</kbd><kbd>S</kbd> Altura</span><span><kbd>Espaço</kbd> Frear</span><span><kbd>Shift</kbd> Turbo</span></div>
+ </div>
+ <div id="hNivel" hidden></div><div id="hFita" aria-hidden="true" hidden><div id="hMedida"></div><strong id="hMarca"></strong><small>0 m</small></div>
+</section>
+<section id="maHUD" hidden aria-label="Maré Alta">
+ <div id="maTopo">
+  <button id="maFase" title="Maré Alta · Voltar ao Plantão"><span></span><b></b></button>
+  <div id="maAcoes">
+   <button id="maLua" aria-label="Alternar dia e noite"></button>
+   <button id="maSom" aria-label="Alternar som"></button>
+   <button id="maCam" data-icon="camera" aria-label="Trocar câmera"></button>
+   <button id="maPausa" data-icon="pause" aria-label="Pausar navegação"></button>
+  </div>
+ </div>
+ <section id="maGuia" hidden aria-label="Decisão no mar">
+  <button id="maLer"></button>
+  <div><div id="maA"></div><div id="maB"></div></div>
+ </section>
+ <div id="maInfo" role="status"></div>
+ <div id="maBaixo">
+  <div class="maSetas"><button data-key="KeyA" aria-label="Esquerda" data-icon="left"></button><button data-key="KeyD" aria-label="Direita" data-icon="right"></button></div>
+  <div id="maPainel"><small></small><b></b><span></span></div>
+  <div class="maSetas"><button data-key="KeyS" aria-label="Frear" data-icon="down"></button><button data-key="KeyW" aria-label="Acelerar" data-icon="up"></button></div>
+ </div>
+ <div id="maExibe" hidden>
+  <small>Operação &nbsp; / &nbsp; Maré Alta</small><b></b><p></p>
+  <div><button id="maLivre">Pilotar lancha</button><button id="maRali">Regata</button><button id="maProximo">Próxima vistoria</button><button id="maVolta">Plantão</button></div>
+ </div>
+</section>
+<section id="arHUD" hidden aria-label="Arquivo da Orla">
+ <div id="arTop"><div id="arTag"></div><div id="arBars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <button id="arSom" aria-label="Alternar áudio"></button>
+  <button id="arPausa" data-icon="pause" aria-label="Pausar vistoria"></button>
+ </div>
+ <div id="arPasseio">
+  <button id="arAlvo"></button>
+  <div id="arAndar"><div><button data-key="ArrowLeft" data-icon="left" aria-label="Girar à esquerda"></button><button data-key="ArrowRight" data-icon="right" aria-label="Girar à direita"></button></div>
+   <div><button data-key="KeyS" data-icon="down" aria-label="Recuar"></button><button data-key="KeyW" data-icon="up" aria-label="Avançar"></button></div></div>
+  <div id="arGuia"><span id="arTarefa"></span><button id="arIr" class="arMain"></button>
+   <small>WASD para andar · Arraste para olhar · E para seguir</small></div>
+ </div>
+ <section id="arFicha" aria-label="Vistoria de campo"></section>
+</section>
+<section id="mHud" hidden aria-label="Moto Arraia 660" data-fase="capa">
+ <div id="mTools">
+  <button id="mSound" aria-label="Alternar som" title="Som · V"></button>
+  <button id="mNight" aria-label="Trocar dia e noite" title="Iluminação · L"></button>
+  <button id="mView" data-icon="camera" aria-label="Trocar câmera" title="Câmera · C"></button>
+  <button id="mMenu" data-icon="pause" aria-label="Pausar" title="Pausa · Esc"></button>
+ </div>
+ <div id="mRota">
+  <button id="mIndic" aria-label="Rota e instruções"><i></i><span><small></small><b></b><em></em></span></button>
+  <button id="mDisco" aria-label="Dados de energia">
+   <span>Discos <strong></strong></span>
+   <div class="mScale"><i></i></div>
+   <div id="mHelp"></div>
+  </button>
+  <div id="mGuia" hidden><b></b><small></small></div>
+  <button id="mAbrir" hidden></button>
+  <div id="mVisor">
+   <div id="mV"><small></small><span><b></b> km/h</span></div>
+   <div id="mRev"></div>
+   <small id="mParada"></small>
+  </div>
+  <button id="mMapa" aria-label="Mapa e detalhes"><canvas width="328" height="328"></canvas></button>
+  <div id="mVirar">
+   <button data-key="KeyA" aria-label="Virar à esquerda" data-icon="left"></button>
+   <button data-key="KeyD" aria-label="Virar à direita" data-icon="right"></button>
+  </div>
+  <div id="mGas">
+   <button data-key="KeyX">Ré</button>
+   <button data-key="KeyS">Frear</button>
+   <button data-key="KeyW">Acelerar</button>
+  </div>
+ </div>
+ <div id="mCapa"></div>
+</section>
+<section id="bHud" hidden aria-label="Linha 085">
+ <div id="bTopo">
+  <div id="bLetra"><span>085</span><div><small id="bSub"></small><b id="bNome"></b></div></div>
+  <div id="bBotoes">
+   <button id="bSom" aria-label="Alternar som"></button>
+   <button id="bCam" aria-label="Trocar câmera" data-icon="camera"></button>
+   <button id="bPause" aria-label="Pausar linha" data-icon="pause"></button>
+  </div>
+ </div>
+ <div id="bRota"><div id="bLinha"><div></div><i></i><i></i><i></i><i></i></div>
+  <div id="bRotaInfo"><span id="bMetros"></span><span id="bPessoas"></span></div>
+ </div>
+ <div id="bLugar"><span id="bAviso"></span><small id="bAjuda"></small></div>
+ <div id="bRodape">
+  <div id="bPainel">
+   <div id="bVel"><b></b><small>km/h</small></div>
+   <button id="bCab" aria-label="Ver dados do balanço térmico e pausar"><span>Cabine &nbsp; 23–26 °C</span><b></b><em></em></button>
+   <div id="bMeta"><span>Ar &nbsp; / &nbsp; energia</span><b></b><div><i></i></div></div>
+   <div id="bClima"><small id="bNivel"></small><div id="bPotencia"><button>0</button><button>1</button><button>2</button><button>3</button></div></div>
+  </div>
+  <div id="bPedais"><button data-key="KeyS" id="bFrear">Frear <kbd>S</kbd></button><button data-key="KeyW" id="bAcel">Acelerar <kbd>W</kbd></button></div>
+ </div>
+ <div id="bCapa"></div>
+</section>
+<div id="wire" hidden></div>
+<div id="showLights" hidden><div class="tag">Costa Clara   /   Noite de estreia</div><b>Festival das Luzes</b><button id="skip">Voltar à cidade <span data-icon="right"></span></button></div>
+<div id="reward" hidden></div>
+<dialog id="panel" aria-labelledby="heading"><div id="content"></div></dialog>
+<section id="c44" aria-label="Costa Viva" tabindex="-1" hidden></section>
+<section id="g43" tabindex="-1" hidden aria-label="Inspeção com o drone Gavião"></section>
+<section id="f41" tabindex="-1" hidden aria-label="Forró da Orla"></section>
+<section id="t40" tabindex="-1" hidden aria-label="Táxi 197"></section>
+<section id="n39" tabindex="-1" hidden aria-label="Ponto de Neve"></section>
+<section id="j38" tabindex="-1" hidden aria-label="Jato de Cobre"></section>
+<div id="t36" hidden tabindex="-1" aria-label="Teleférico Céu de Sal"></div>
+<div id="e35" hidden tabindex="-1" aria-label="Nível Crítico"></div>
+<div id="b33" tabindex="-1" hidden aria-label="Brigada 03"></div>
+<noscript>Ative o JavaScript para carregar o jogo.</noscript>
+<script src="vendor/three.min.js"></script>
+<script src="fisica.js"></script>
+<script>
+window.addEventListener('error',function(e){
+ if(!document.getElementById('boot').hidden){
+  document.querySelector('#boot span').textContent='A cena 3D não pôde iniciar. Use Chrome ou Edge com WebGL e aceleração gráfica. '+e.message;
+ }
+});
+</script>
+<script src="qualidade.js"></script>
+<script src="plano43.js"></script>
+<script src="aves44.js"></script>
+<script src="malha56.js"></script>
+<script src="passagens56.js"></script>
+<script src="plantas56.js"></script>
+<script src="bases56.js"></script>
+<script src="barro57.js"></script>
+<script src="mosaicos59.js"></script>
+<script src="materiais56.js"></script>
+<script src="revestimentos59.js"></script>
+<script src="flora56.js"></script>
+<script src="aeromar56.js"></script>
+<script src="obstaculos56.js"></script>
+<script src="mundo.js"></script>
+<script src="radar27.js"></script>
+<script src="setas46.js"></script>
+<script src="veicular57.js"></script>
+<script src="frota56.js"></script>
+<script src="combustao56.js"></script>
+<script src="especiais56.js"></script>
+<script src="pessoas58.js"></script>
+<script src="veiculos.js"></script>
+<script src="campeonato.js"></script>
+<script src="temporada.js"></script>
+<script src="experiencia.js"></script>
+<script src="laboratorio.js"></script>
+<script src="frio.js"></script>
+<script src="festival.js"></script>
+<script src="cabine.js"></script>
+<script src="base.js"></script>
+<script src="abrigo58.js"></script>
+<script src="clima.js"></script>
+<script src="tempo.js"></script>
+<script src="regeneracao.js"></script>
+<script src="torres.js"></script>
+<script src="resgate.js"></script>
+<script src="termografia.js"></script>
+<script src="pier.js"></script>
+<script src="horizonte.js"></script>
+<script src="usinas.js"></script>
+<script src="infravermelho.js"></script>
+<script src="rastro.js"></script>
+<script src="pilotos.js"></script>
+<script src="aurora.js"></script>
+<script src="duna.js"></script>
+<script src="autodromo.js"></script>
+<script src="reprise.js"></script>
+<script src="duelo.js"></script>
+<script src="aerotermica.js"></script>
+<script src="aerostato.js"></script>
+<script src="lia.js"></script>
+<script src="porto.js"></script>
+<script src="voo.js"></script>
+<script src="vias56.js"></script>
+<script src="vias.js"></script>
+<script src="ceu.js"></script>
+<script src="torres56.js"></script>
+<script src="fachadas.js"></script>
+<script src="rua.js"></script>
+<script src="marina.js"></script>
+<script src="coqueiros.js"></script>
+<script src="comercios56.js"></script>
+<script src="tinta51.js"></script>
+<script src="pintura.js"></script>
+<script src="pecasGT56.js"></script>
+<script src="moldeGT56.js"></script>
+<script src="icaro56.js"></script>
+<script src="embarque56.js"></script>
+<script src="moradias56.js"></script>
+<script src="luz56.js"></script>
+<script src="moveis56.js"></script>
+<script src="lotes56.js"></script>
+<script src="jardim56.js"></script>
+<script src="artesanato57.js"></script>
+<script src="oclusao59.js"></script>
+<script src="brisa62.js"></script>
+<script src="marcenaria56.js"></script>
+<script src="talha56.js"></script>
+<script src="renda57.js"></script>
+<script src="salas59.js"></script>
+<script src="interiores56.js"></script>
+<script src="soleiras57.js"></script>
+<script src="patios56.js"></script>
+<script src="distritos56.js"></script>
+<script src="circulacao56.js"></script>
+<script src="cinema.js"></script>
+<script src="postais.js"></script>
+<script src="modelo142.js"></script>
+<script src="largada.js"></script>
+<script src="arrancada.js"></script>
+<script src="banco-e1.js"></script>
+<script src="laudos-e1.js"></script>
+<script src="engenharia.js"></script>
+<script src="bancada-lojas.js"></script>
+<script src="bancada-industrial.js"></script>
+<script src="sala-e1.js"></script>
+<script src="inspecoes.js"></script>
+<script src="radio-base.js"></script>
+<script src="radio-av.js"></script>
+<script src="radio-cr.js"></script>
+<script src="chamado.js"></script>
+<script src="mare-motor.js"></script>
+<script src="plano37.js"></script>
+<script src="plantao.js"></script>
+<script src="aguas.js"></script>
+<script src="lancha.js"></script>
+<script src="reflexo-mar.js"></script>
+<script src="mare.js"></script>
+<script src="arquivo-modelo.js"></script>
+<script src="pavilhao.js"></script>
+<script src="estacao.js"></script>
+<script src="maquinas.js"></script>
+<script src="arquivo.js"></script>
+<script src="termica085.js"></script>
+<script src="onibus.js"></script>
+<script src="paradas.js"></script>
+<script src="linha085.js"></script>
+<script src="discos660.js"></script>
+<script src="arraia.js"></script>
+<script src="motociclista.js"></script>
+<script src="modelo-luz.js"></script>
+<script src="boreal.js"></script>
+<script src="constelacao.js"></script>
+<script src="maquete-luz.js"></script>
+<script src="moto.js"></script>
+<script src="luz.js"></script>
+<script src="gigante.js"></script>
+<script src="caderneta.js"></script>
+<script src="balcao.js"></script>
+<script src="barracas.js"></script>
+<script src="feirantes.js"></script>
+<script src="praia.js"></script>
+<script src="feira.js"></script>
+<script src="bicicleta.js"></script>
+<script src="ciclovia.js"></script>
+<script src="equipamento.js"></script>
+<script src="merenda-modelo.js"></script>
+<script src="escola.js"></script>
+<script src="merenda.js"></script>
+<script src="pulso-modelo.js"></script>
+<script src="galpao.js"></script>
+<script src="prensa.js"></script>
+<script src="visor-pulso.js"></script>
+<script src="pulso.js"></script>
+<script src="porticos.js"></script>
+<script src="provas-sol.js"></script>
+<script src="motor-sol.js"></script>
+<script src="rali.js"></script>
+<script src="modelo-ventos.js"></script>
+<script src="diagrama-ventos.js"></script>
+<script src="patio-ventos.js"></script>
+<script src="nave-ventos.js"></script>
+<script src="brayton.js"></script>
+<script src="lia-ventos.js"></script>
+<script src="ventos.js"></script>
+<script src="gelo-altitude.js"></script>
+<script src="piloto-altitude.js"></script>
+<script src="rotor23.js"></script>
+<script src="heliporto23.js"></script>
+<script src="guincho23.js"></script>
+<script src="precisao24.js"></script>
+<script src="ouro24.js"></script>
+<script src="aereo23.js"></script>
+<script src="altitude23.js"></script>
+<script src="turnos25.js"></script>
+<script src="roteiro25.js"></script>
+<script src="costa25.js"></script>
+<script src="trilha25.js"></script>
+<script src="atlas25.js"></script>
+<script src="calor27.js"></script>
+<script src="balizas27.js"></script>
+<script src="volta27.js"></script>
+<script src="propulsao28.js"></script>
+<script src="hidronauta28.js"></script>
+<script src="jatos28.js"></script>
+<script src="arena28.js"></script>
+<script src="show28.js"></script>
+<script src="falcao28.js"></script>
+<script src="hidro28.js"></script>
+<script src="chamadas30.js"></script>
+<script src="unidade30.js"></script>
+<script src="nina30.js"></script>
+<script src="busca49.js"></script>
+<script src="guia49.js"></script>
+<script src="cartazes49.js"></script>
+<script src="radar49.js"></script>
+<script src="central30.js"></script>
+<script src="agitador31.js"></script>
+<script src="cilindro32.js"></script>
+<script src="gases32.js"></script>
+<script src="tanque31.js"></script>
+<script src="calculo31.js"></script>
+<script src="ficha31.js"></script>
+<script src="navio32.js"></script>
+<script src="ponte32.js"></script>
+<script src="portico32.js"></script>
+<script src="doca32.js"></script>
+<script src="balanco33.js"></script>
+<script src="revanche34.js"></script>
+<script src="operacao33.js"></script>
+<script src="viatura33.js"></script>
+<script src="central33.js"></script>
+<script src="nevoa33.js"></script>
+<script src="escolta34.js"></script>
+<script src="chuva34.js"></script>
+<script src="cena33.js"></script>
+<script src="brigada33.js"></script>
+<script src="balanco35.js"></script>
+<script src="galeria35.js"></script>
+<script src="tecnica35.js"></script>
+<script src="consoles35.js"></script>
+<script src="superficie35.js"></script>
+<script src="vista35.js"></script>
+<script src="elevatoria35.js"></script>
+<script src="linha36.js"></script>
+<script src="terminais36.js"></script>
+<script src="gondola36.js"></script>
+<script src="baia36.js"></script>
+<script src="teleferico36.js"></script>
+<script src="recorte37.js"></script>
+<script src="bairros37.js"></script>
+<script src="ronda37.js"></script>
+<script src="modelo38.js"></script>
+<script src="trocador38.js"></script>
+<script src="lanca38.js"></script>
+<script src="galpao38.js"></script>
+<script src="jato38.js"></script>
+<script src="mistura39.js"></script>
+<script src="casquinha39.js"></script>
+<script src="visor39.js"></script>
+<script src="tropical39.js"></script>
+<script src="neve39.js"></script>
+<script src="malha40.js"></script>
+<script src="bordo40.js"></script>
+<script src="taxi40.js"></script>
+<script src="chegada40.js"></script>
+<script src="viagem40.js"></script>
+<script src="ritmo41.js"></script>
+<script src="xote41.js"></script>
+<script src="palco41.js"></script>
+<script src="trio41.js"></script>
+<script src="plateia41.js"></script>
+<script src="rua41.js"></script>
+<script src="forro41.js"></script>
+<script src="gaviao43.js"></script>
+<script src="sonda43.js"></script>
+<script src="cobertura43.js"></script>
+<script src="ceu43.js"></script>
+<script src="drone43.js"></script>
+<script src="prioridade44.js"></script>
+<script src="farol44.js"></script>
+<script src="costa44.js"></script>
+<script src="termica45.js"></script>
+<script src="sinaleira45.js"></script>
+<script src="elenco45.js"></script>
+<script src="faixa45.js"></script>
+<script src="comboio46.js"></script>
+<script src="carga46.js"></script>
+<script src="geada46.js"></script>
+<script src="via46.js"></script>
+<script src="rota46.js"></script>
+<script src="circuito48.js"></script>
+<script src="exergia48.js"></script>
+<script src="arraia48.js"></script>
+<script src="festa48.js"></script>
+<script src="baia48.js"></script>
+<script src="salto48.js"></script>
+<section id="polar50" aria-label="Terraço Polar" hidden tabindex="-1"></section>
+<script src="ciclo50.js"></script>
+<script src="bancada50.js"></script>
+<script src="laje50.js"></script>
+<script src="polar50.js"></script>
+<dialog id="traco51" aria-label="Traço de Rua"></dialog>
+<script src="pistas51.js"></script>
+<script src="traco51.js"></script>
+<dialog id="asa52" aria-label="Asa Livre"></dialog>
+<script src="decisao52.js"></script>
+<script src="percurso52.js"></script>
+<script src="piloto52.js"></script>
+<script src="vista52.js"></script>
+<script src="asa52.js"></script>
+<dialog id="skate53" aria-label="Skate de Rua"></dialog>
+<script src="pista53.js"></script>
+<script src="volta53.js"></script>
+<script src="atleta53.js"></script>
+<script src="cena53.js"></script>
+<script src="replay53.js"></script>
+<script src="skate53.js"></script>
+<dialog id="gt55" aria-label="Garagem Turbo"></dialog>
+<script src="compressao55.js"></script>
+<script src="turbo55.js"></script>
+<script src="dunas55.js"></script>
+<script src="garagem55.js"></script>
+<dialog id="torra54" aria-label="Torra de Ouro"></dialog>
+<script src="calor54.js"></script>
+<script src="barista54.js"></script>
+<script src="espuma54.js"></script>
+<script src="torrador54.js"></script>
+<script src="sala54.js"></script>
+<script src="ficha54.js"></script>
+<script src="torra54.js"></script>
+<section hidden tabindex="-1" id="p57" aria-label="Passeio 3D por Costa Clara">
+ <div id="p57Giro" aria-hidden="true"></div>
+ <header>
+  <div><b>COSTA CLARA</b> <span>/</span> PASSEIO 3D</div>
+  <button id="p57Centro" title="Restaurar posição da câmera" aria-label="Centralizar câmera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <button id="p57Luz">Ver à noite</button>
+  <button id="p57Fechar" aria-label="Voltar ao menu" title="Voltar ao menu (Esc)">×</button>
+ </header>
+ <footer>
+  <div id="p57Titulo"><small id="p57Ordem"></small><span id="p57Bairro"></span></div>
+  <div id="p57Barra">
+   <button id="p57Menos" aria-label="Destino anterior">‹</button>
+   <select id="p57Lugar" aria-label="Escolha o destino"></select>
+   <button id="p57Mais" aria-label="Próximo destino">›</button>
+   <label id="p57Planos"><span id="p57Plano"></span><select id="p57Vista" aria-label="Escolha a vista"></select></label>
+   <button id="p57Entrar">Explorar a pé</button>
+  </div>
+ </footer>
+</section>
+<script src="lentes60.js"></script>
+<script src="passeio57.js"></script>
+<dialog id="c59" aria-label="Oficina de calor"></dialog>
+<script src="balanco59.js"></script>
+<script src="cozinha59.js"></script>
+<script src="jogo.js"></script>
+</body>
+</html>

@@ -10,3 +10,17 @@ formulas/termodinamica.html -text
 assets/curso.js -text
 assets/registro.js -text
 assets/termodinamica/** -text
+
+# Conservar os bytes dos modelos, do jogo e da mídia de referência.
+/jogo-termodinamica/** -text
+/prototipo-r93/** -text
+/Orla-*.html -text
+*.blend -text
+*.mp3 -text
+*.mp4 -text
+
+# Arquivos grandes do jogo e das versões usadas na auditoria.
+/Orla-Termica.html filter=lfs diff=lfs merge=lfs -text
+/Orla-Termica-r*.zip filter=lfs diff=lfs merge=lfs -text
+pessoas58.js filter=lfs diff=lfs merge=lfs -text
+pessoas58-r*.js filter=lfs diff=lfs merge=lfs -text
